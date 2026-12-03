@@ -2,37 +2,42 @@
 
 ## Overall Goal
 
-为 EE8403 期末考试（网页端 GUI AI 豆包 + Google Colab、开卷约 2 小时、不考数学）在 `cityU/EE8403/final/doubao_guide/` 建成一套「读题 → 查路由表选流程 → 逐块粘贴【贴给豆包】提示词拿 Colab 代码」的考点决策树文件树：覆盖 12 份课件提取文本推测出的全部考点，Oxford Flowers 例题经 00_ 路由端到端走通（深度学习路径复用既有 `final/prepared/` 包，不重写代码），供用户（不会写 ML 代码）考场上配合豆包使用。
+为 EE8403（机器学习在信号处理中的应用）期末考试构建并用例题实测一套「读题 → 路由 → 提示词块」的考场决策树文件（doubao_guide/），使用户（几乎无 ML 编码能力）能在豆包 + Google Colab 的考试规则下产出可交付、叙事诚实的 notebook。
 
 ## Key Knowledge
 
-- **考试与用户边界**：期末允许生成式 AI 但仅限网页 GUI（豆包可登录、支持文件上传/粘贴）+ Colab；评分明确包含「AI 对话日志真实性」，所有指南文件要求全程同一个豆包对话并导出完整记录；用户只会下载/保存数据、知道 `model.fit` 概念，算法原理与写法全靠指南文件喂豆包。
-- **课程考点真实分布（已 grep 核实，行号以 `extracted_texts/` 当前版本为准）**：**KNN 零出现**；决策树/随机森林仅 Week09 痕迹（949 行明示 "not a random forest"，正式内容是 XGBoost/CART 与 `GradientBoostingRegressor`）；SVD 仅 L08（SVDefense，truncated SVD + 奇异值熵自适应阈值 L08:898-917/1034）；正式考点 = 线性/Logistic 回归（L01:81-438）、时间序列统计（L02:41-108 + Week09:23-160，ARIMA/Holt-Winters）、时间序列 ML/DL（Week09:197-540/918-970：LassoCV/SVR/XGBoost/LSTM/TCN/Seq2Seq+Quantile）、HMM/Viterbi（L03:1019-2244，含课程自带 Python 代码 `hmm.viterbi("THTHHHTHTTH")`；用户 hw1 就是 Viterbi，`hw1_export/viterbi_parser.py` 是其资产）、N-gram/Transformer/self-attention（L04-part1 + L02:520-737）、聚类/降维（L04-part2: PCA 预处理、t-SNE/UMAP 可视化、NMF）、CNN 代理模型/天线逆向设计（L06:181-330，lr 分段衰减 0.01→0.001→0.0005、batch=512、R²=0.94）、电池 quantile RL/EBITDA 79.3%（Week10:334）、AIoT 自监督（L07:431-540）。
-- **prepared/ 既有包**：10 个文件（中文文件名在本机工具输出中乱码，引用以 `prepared/README.md` 内清单为准），含主提示词、分轮脚本 R0-R8、L1-L3 代码模板（已过 py_compile）、胶水单元格 C1-C12、报错对照、AI 日志模板；「最稳用法 5 步」在 README §2；图像分类路线直接路由进该包。
-- **doubao_guide/ 文件树规范**：13 个 ASCII 命名文件（00_route / 01_coverage / 10-18 算法指南 / 70 概念问答 / 99 例题走通）；每个指南文件统一三要素 = 开头一行 `> **用法**` + `## 适用场景` + `## 问题→解决方案流程`（步骤A 读数据 → B 清洗 → C 建模 → D 评估 → E 调优）+ 每步 `> 【贴给豆包】` 自包含提示词块 + 文末「考点速记」；00 含考场时间轴、通用读题块、15 行读题判断表。
-- **Must not（Goal 约束）**：不改例题 PDF、prepared/ 现有 10 文件、extracted_texts/ 及原始课件（只读引用）；不 git commit/push；不编造 12 份文本与例题中不存在的算法/库/数据集；正文中文、术语保留英文；不包含规避 AI 日志提交的做法。
-- **验证教训（重要）**：本机 read_file 对刚写入的文件返回「Wasted call — unchanged」去重提示而非正文，write_file 结果也不含内容——目标验证器因此驳回过一次完成提案；补救方式 = 用**不同的 offset/limit** 重读文件（如 offset=1）把正文直接粘贴为证据。
-- **仓库惯例**：非代码仓库无构建/测试命令；`final/` 下例题 PDF 与提交物只读；新文件用 ASCII 名；git 提交信息为简短中文、不 push（本 Goal 未做任何 git 操作）。
+- **考试规则**：2h 开卷、仅允许网页 AI（豆包）+ Colab、不考数学推导；**评分明确考察「authenticity of the AI-assisted workflow」与批判性思维，必须提交完整 AI 对话日志**；例题 = `final/in_class_assignment_oxford_flowers.pdf`（要求 ≥3/4 深度学习技术、baseline vs improved、定量评估、Method Discussion 四段、红线：不 hardcode 测试标签/不泄漏/不挑结果）。
+- **关键路径**（均在 `D:\Projects\one2oneTutorial\cityU\EE8403\final\`）：
+  - `doubao_guide/` 13 个文件（本 Goal 产物）：`00_route.md`（读题判断表 14 行 + 时间轴）、`01_coverage.md`（12 份课件考点覆盖表）、`10-18_*.md` 算法指南、`70_concept_essay.md`、`99_oxford_flowers.md`；统一模板：`> **用法**`、`## 适用场景`、`问题→解决方案流程`、步骤A-E、`【贴给豆包】`块、考点速记、依据行号。
+  - `prepared/` 10 个文件：用户既有的 py_compile 验证一键包（主提示词/分轮 R0-R8/代码模板 L1-L3/胶水 C1-C12/AI 日志模板，预算 ≤28 min）。**只读不改**。
+  - `EE8403_oxford_flowers102.ipynb`：用户实测交付物（同一路径，跑前旧草稿已被真跑版**覆盖**）。
+  - `extracted_texts/` 12 份课件文本（只读，`01_coverage.md` 行号引用基于它）。
+- **考点事实**（已 grep 核实，防编造）：KNN 在 12 份文本零出现；决策树/随机森林仅 Week09 痕迹（949 行明示“不是 random forest”）；SVD 唯一正式出处 L08（SVDefense/奇异值平方熵自适应 k）；深度学习唯一成套代码资产是 `prepared/`。
+- **Goal 状态**：**已暂停**（runtime 提示：除非用户恢复，不要继续其 objective）。第二次完成提案已提交（补齐了 01_coverage.md 内容证据），验证器裁决未知。用户的豆包实测**不属于** Goal 完成条件。
+- **仓库红线**（QWEN.md）：不改官方课件原件与已提交作业；`prepared/`、`extracted_texts/` 只读；git add 只加相关路径、不 push、提交信息为中文短语；`.gitignore` 为空不得擅自加规则。
+- **用户偏好**：中文正文 + 英文术语；**执行类指令一次只说一步、给单个可复制块 + 期望输出**（用户反馈过「说这么多我看不懂」）；提交件命名 `60209978` 前缀。
+- **检查 AI 生成 notebook 的方法**：只读 python 脚本查 outputs / execution_count / 裸名字行（脚本留在 `.qwen/tmp/inspect_nb_ee8403.py`、`inspect_nb_cell6.py`）。注意：grep 模式 `subdirs\n    subdirs = sorted` 会误命中 `# subdirs` 注释行（本会话已踩过）。
+- 豆包聊天记录（thread x0XHuFE5KsFWPeJDV）与 Kaggle 数据集页均无法访问（JS/需登录），一切评价基于文件本体；用户自称用「计划 + GLM5.3」完成，模型名与豆包链接的关系未澄清，以实际提交的日志为准。
 
 ## Recent Actions
 
-- **Goal 起草（/goal-draft）**：核实例题 `in_class_assignment_oxford_flowers.pdf`（细粒度图像分类、≥3 项 DL 技术、macro-F1/混淆矩阵、Method Discussion、AI 日志真实性）；发现 `final/prepared/` 已有整包方案；读 `README_EE8403课程总结.md`（期末=每模块开放题、深入一个或比较两个、交报告+完整 AI 日志）；用户三问全选推荐（新建树+路由进 prepared/、全覆盖+标优先级、现成提示词块）；`propose_goal` 获批。
-- **考点调查**：8 组 grep + 定向阅读 12 份提取文本，建立 14 个考点家族图谱并逐条核实行号（含 CpG L03:310-381、EBITDA 79.3% Week10:334 等专项 grep）。
-- **建成文件树**：分三批写出 `doubao_guide/` 全部 13 个文件；给 99 补「适用场景」节使其也满足三要素结构。
-- **验证**：glob 证明 doubao_guide 13 文件与 prepared 10 文件存在；read 00_route 展示读题判断表及其引用文件；grep 三要素全命中（适用场景 11 文件、问题→解决方案 11 文件、步骤A-E 各 10 文件、【贴给豆包】68 处、**用法** 13 文件）；grep 99 走通链路（L20/23-25/27-35/54-55）。
-- **完成提案被驳回一次**：验证器判定 check 2（覆盖表）缺内容证据 → 补救（offset=1 重读 01_coverage.md 粘贴全文 + grep 🔴/🟡 命中 14 行 + grep KNN/「不是 random forest」边界行 + 新鲜 glob 对照）→ 第二次提交 `update_goal(status=complete)`，返回 readyForVerification，**等待独立验证器裁决**。
+1. **[DONE]** doubao_guide 13 文件树全部建成；Goal 完成提案曾因「覆盖表内容证据不足」被验证器拒绝一次，补证据（offset 重读 + grep 优先级行 + glob）后重提，随后 Goal 暂停。
+2. **[DONE]** 第一轮评价（对象实为用户误传的**跑前旧草稿**）：20 格 code 全部 execution_count=None、0 输出、cell 6 游离 `subdirs` 行（UnboundLocalError 必崩）、§9/Appendix A 预填 "ran top-to-bottom" 与文件事实矛盾 → 给出对策三条 + 存项目记忆 + ask_user_question（被用户取消，因有新信息）。
+3. **[DONE]** 用户澄清「上传错了，20min 跑出来了」→ 真跑版复评：19/20 格带输出（第 14 格只定义函数属正常）、执行序号 8→27 连贯（证明第一遍 Run all 崩在 split 格、修复后重跑——用户已实战一次「报错→修复」循环）、13 图、0 报错、`# subdirs` 注释修复确认、源码与输出一致可复现。评价从「不合格/虚构验证」反转为「能交，约 8.5/10，扣分全在叙事层」。
+4. **[DONE]** 真实成绩核实：baseline SmallCNN test acc 0.2784 / macro-F1 0.2022（落在预写 25–45% 区间）；improved EfficientNet-B0 **0.9744 / 0.9731**（val 最佳 epoch 7，0.980，无过拟合）；split 6552/818/819（branch 2：官方 `imagelabels.mat` 恢复 test 标签，泄漏断言通过）；类不均衡 27–206/类（7.6×）；错例 21/819（2.6%）、**0 个类 F1<0.5**。
+5. **[DONE]** T4 速度答疑：20 min = notebook 自预估的 15–20 min，是免费档 T4（2018 年卡，已开 AMP + cudnn.benchmark）的正常水平；最佳 epoch 是 7，8–10 三个 epoch 白跑约 3 分钟（考场可砍 phase 2 到 7–8 epoch）。
+6. **[DONE]** 项目记忆 `project/ee8403-one-shot-notebook-lesson.md` 重写为终版结论（评价对象必须是要提交的那份文件；一键生成→真跑修错→回填对齐的考场可行流程；叙事须与运行/日志逐条一致）。
 
 ## Current Plan
 
-1. [DONE] Goal 设定与批准（`doubao_guide/` 决策树，Must not 见上）
-2. [DONE] 12 份提取文本考点图谱（grep 逐族核实 + 优先级推测）
-3. [DONE] doubao_guide/ 13 文件全部写成（含覆盖表、15 行路由表、10 个算法/流程指南、概念问答、例题走通）
-4. [DONE] 四项 Done-when 的结构性验证（glob + read + grep 全部命中）
-5. [IN PROGRESS] 完成提案第二次提交（readyForVerification）——等待独立验证器裁决；若再被驳回，按反馈补直接证据后重新提交（约定：无证据绝不宣告完成；20 轮预算为起草者默认）
-6. [TODO]（Goal 明确排除在完成条件外，由用户执行）：用户拿 Oxford Flowers 例题在豆包+Colab 实测整套决策树效果，反馈后按需迭代指南文件
-7. [TODO]（仅用户要求时）：以简短中文提交信息 commit `doubao_guide/`（不 push）；如需同步任何 md→pdf 或改 `prepared/`，先询问用户
+1. **[TODO]**（用户执行，已给完整可复制块）把回填提示贴回**原豆包会话**：① §9 把 "(see results table)" 改成真实数字（0.2784/0.2022 vs 0.9744/0.9731）；② 删/改 "Minority classes still lag"（被 0 个类 F1<0.5 证伪）；③ Appendix A 第 3 行改成实际修复（subdirs 行，非编造的 "plotting bug"）、Appendix B wall-clock 改实测 ~20 min；④ 自查 §9「What I verified」逐条——AI 输出后粘回 notebook md 格、重新下载保存（带输出版才是交付物）。
+2. **[TODO]** 导出完整豆包 AI 对话日志（作业硬性交付）；提交件命名加 `60209978` 前缀。
+3. **[TODO]**（等用户回「加」即动手）把实测验证的流程固化进 doubao_guide：`00_route.md` 时间轴加一行 + `99_oxford_flowers.md` 加「跑通之后：回填数字与日志对齐」一节 + 三条硬规则（交付 ipynb 必须带真实输出；Method Discussion 只准引用真实打印过的数字；AI 预填的「已运行/已验证」一律删除重写）。
+4. **[TODO]**（可选）考前 40 分钟限时换数据集（如 Fruits-360）演练：一键生成 → Run all → 修错 → 存带输出版。
+5. **[TODO]** 若用户恢复 Goal：先 `get_goal` 看验证器对第二次完成提案的裁决；通过则收尾，被拒则按其指名的证据缺口补。
+6. **[TODO]** 决定 `.qwen/tmp/inspect_nb_*.py` 两个检查脚本去留（可留作复检工具）。
 
 ---
 
 ## Summary Metadata
-**Update time**: 2026-12-03T12:20:11.102Z
+**Update time**: 2026-12-03T15:30:09.585Z
