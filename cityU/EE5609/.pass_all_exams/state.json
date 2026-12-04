@@ -2,7 +2,7 @@
   "course": "EE5609_计算机网络",
   "slug": "EE5609",
   "created_at": "2026-09-21",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "mode": "compact",
   "stage": "review",
   "exam_type": "闭卷，论述/计算/大题为主",
@@ -10,7 +10,7 @@
   "counts": {
     "points_total": 65,
     "points_done": 42,
-    "errors": 27,
+    "errors": 29,
     "stubborn": 0,
     "cards": 0,
     "materials": 7

@@ -127,11 +127,27 @@ Packet faster when: s + 9.6 + 3.0 > 17.88
 
 ### (b) Count-to-Infinity (4 marks)
 
-When c(x,y) changes from 4 to 60:
-- y learns the new cost and updates Dy(x) = 1 + 50 = 51 (via z).
-- z receives y's update and computes Dz(x) = 1 + 51 = 52 (via y).
-- y then receives z's update and recomputes Dy(x) = 1 + 52 = 53 (via z).
-- This mutual dependency causes costs to increment indefinitely → **count-to-infinity**.
+**At the moment of change (stale caches):** Dy(x)=4 (direct), Dz(x)=5 (via y). Each node's BF min always includes its own direct link cost as one term, and the other term reads the neighbour's **last advertisement** (a possibly stale snapshot).
+
+**Trace (the staircase):**
+
+| Round | Node | min terms | New value | Via |
+|-------|------|-----------|-----------|-----|
+| 1 | y | 60, 1 + 5 (z's stale ad) | **6** | z |
+| 2 | z | 50, 1 + 6 | **7** | y |
+| 3 | y | 60, 1 + 7 | **8** | z |
+| … | y/z alternating | +1 per exchange | … | … |
+| final | z | 50, 1 + 50 | **50** | x (flips to direct: 1+50=51>50) |
+| converged | y | 60, 1 + 50 | **51** | z |
+
+**Model answer (≤ 4 sentences):**
+
+1. When y detects c(x,y)=60, it recomputes Dy(x)=min{60, 1+Dz(x)} using z's stale advertisement Dz(x)=5 — but z's route to x actually runs via y — so y switches to z at cost 6.
+2. z then recomputes Dz(x)=min{50, 1+Dy(x)}=7 via y, and each new advertisement raises the other's estimate by one (6, 7, 8, …), since each cost is built on the other's outdated one and a DV message carries no path information to expose the loop.
+3. The cost therefore climbs step-by-step (count-to-infinity), converging only when the direct alternative wins: Dy(x)=51 via z, Dz(x)=50 directly.
+4. Bad news thus travels **slow** in DV; poisoned reverse (advertising ∞ back toward the neighbour a route was learned from) removes the stale dependence and lets y settle in one update.
+
+**Why the loop exists (root cause):** a DV advertisement carries the *result* of the min, never the *cause* — the new link cost 60 never leaves y, so z only ever sees "y claims 6" and keeps riding its own stale estimate. Each step is locally optimal but globally wrong. The unused direct links cap the staircase: with finite costs the count stops at 51/50; only a true disconnection (both direct costs ∞) counts forever.
 
 > **Bad news travels slow** in distance-vector routing.
 
