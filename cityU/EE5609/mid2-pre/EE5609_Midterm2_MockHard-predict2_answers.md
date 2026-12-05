@@ -33,7 +33,8 @@
 
 ### (c) DNS Query Types (6 marks)
 
-**(i)** This is an **iterative query**. The root server does not perform the full resolution on behalf of the client; instead, it returns a **referral** (the address of the .hk TLD server) and tells the client to query that server next. In iterative queries, each server provides the best information it has without taking responsibility for the full lookup. *(3 marks)*
+**(i)** This is an **iterative query**. The root server does not perform the full resolution on behalf of the client; instead, it returns a **referral** (the address of the **.hk TLD server**) and tells the client to query that server next. 
+In iterative queries, each server provides the best information it has without taking responsibility for the full lookup. *(3 marks)*
 
 **(ii)** 
 - Domain name to IPv6 address: **AAAA record**
@@ -86,13 +87,32 @@
 
 ### (b) Count-to-Infinity (4 marks)
 
-When c(x,y) changes from 5 to 50:
-- y learns the new cost and updates Dy(x) = 2 + 100 = 102 (via z, since direct cost is now 50).
-- z receives y's update and computes Dz(x) = 2 + 102 = 104 (via y).
-- y then receives z's update and recomputes Dy(x) = 2 + 104 = 106 (via z).
-- This mutual dependency causes costs to increment indefinitely → **count-to-infinity**.
+**At the moment of change (stale caches):** Dy(x)=5 (direct), Dz(x)=7 (via y). Each node's BF min always includes its own direct link cost as one term, and the other term reads the neighbour's **last advertisement** (a possibly stale snapshot). After the change, hard ceilings apply forever: Dy(x) ≤ 50 and Dz(x) ≤ 100.
 
-**Bad news travels slow** in distance-vector routing. *(4 marks)*
+**Trace (the staircase, +2 per exchange = c(y,z)):**
+
+| Round | Node | min terms | New value | Via |
+|-------|------|-----------|-----------|-----|
+| 1 | y | 50, 2 + 7 (z's stale ad) | **9** | z |
+| 2 | z | 100, 2 + 9 | **11** | y |
+| 3 | y | 50, 2 + 11 | 13 | z |
+| 4 | z | 100, 2 + 13 | 15 | y |
+| … | y/z alternating | +2 per exchange | … | … |
+| near end | y | 50, 2 + 47 | 49 | z |
+| near end | z | 100, 2 + 49 | 51 | y |
+| flip | y | **50**, 2 + 51 | **50** | x (direct) |
+| converged | z | 100, 2 + 50 | **52** | y |
+
+**Model answer (≤ 4 sentences):**
+
+1. When y detects c(x,y)=50, it recomputes Dy(x)=min{50, 2+Dz(x)} using z's stale advertisement Dz(x)=7 — but z's route actually runs via y — so y switches to z at 9.
+2. z then recomputes Dz(x)=min{100, 2+9}=11 via y, and each new advertisement raises the other's estimate by two (9, 11, 13, …), since each cost is built on the other's outdated one and a DV message carries no path information to expose the loop.
+3. The costs climb step-by-step until y's own direct link wins: Dy(x)=50 directly, Dz(x)=52 via y — with finite costs the count stops at the smallest unused direct edge, and only a true disconnection counts forever.
+4. Bad news thus travels slow; poisoned reverse (z advertising ∞ toward y, the neighbour it learned the route from) removes the stale dependence and y settles at 50 in one update.
+
+**Why the loop exists (root cause):** a DV advertisement carries the *result* of the min, never the *cause* — the new link cost 50 never leaves y as a link cost, so z only ever sees "y claims 9" and keeps riding its own stale estimate. Each step is locally optimal but globally wrong. The unused direct links cap the staircase: y's direct 50 is smaller than z's 100, so **y** is the one who finally flips to direct — the count stops at Dy(x)=50 / Dz(x)=52 after about two dozen exchanges, not at "infinity". Only a true disconnection (both direct costs ∞) counts forever.
+
+> **Bad news travels slow** in distance-vector routing. *(4 marks)*
 
 ### (c) OSPF vs BGP (4 marks)
 
@@ -123,19 +143,19 @@ Number of fragments = ⌈5180 / 1480⌉ = ⌈3.5⌉ = **4 fragments** *(2 marks)
 | 1 | 1500 | 1480 | 1 | 0 |
 | 2 | 1500 | 1480 | 1 | 185 (1480/8) |
 | 3 | 1500 | 1480 | 1 | 370 (2960/8) |
-| 4 | 740 | 720 | 0 | 555 (4440/8) |
+| 4 | **760** | **740** | 0 | 555 (4440/8) |
 
 **Calculation:**
 - Fragments 1–3: 1480 bytes data each, offset increases by 1480/8 = 185
-- Fragment 4: 5180 − 3×1480 = 5180 − 4440 = **740 bytes total** (720 data + 20 header)
+- Fragment 4 data: 5180 − 3×1480 = 5180 − 4440 = **740 bytes of data** → Total Length = 740 + 20 (header) = **760 bytes** (5180 already excludes the header, so do not subtract 20 twice)
 - Offset of fragment 4: 4440 / 8 = **555**
 
 *(6 marks)*
 
 **(iii)** If MTU = 2000 bytes:
-- Max data per fragment = 2000 − 20 = **1980 bytes**
-- Number of fragments = ⌈5180 / 1980⌉ = ⌈2.62⌉ = **3 fragments**
-- Offsets: 0, 247 (1980/8), 495 (3960/8)
+- Max data per fragment = 2000 − 20 = 1980, **rounded down to a multiple of 8** (every non-last fragment must carry a multiple of 8 bytes so the next offset stays block-aligned) → **1976 bytes** (247 × 8)
+- Number of fragments = ⌈5180 / 1976⌉ = **3 fragments**
+- Offsets: 0, 247 (1976/8), 494 (3952/8); last fragment carries 5180 − 2×1976 = 1228 data bytes (Total Length 1248)
 
 *(2 marks)*
 
