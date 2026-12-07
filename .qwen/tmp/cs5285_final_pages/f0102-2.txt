@@ -1,0 +1,57 @@
+.2-
+
+a) Discuss the use of RSA to exchange DES keys in the Secure Electronic
+Transaction Protocol.
+[5 marks]
+
+b) Describe the Diffie Hellman Key Exchange protocol and potential
+attacks on this protocol.
+[5 marks]
+
+c) Alice and Bob decide to exchange a session key using the Diffie
+Hellman Technique. They share a modulus 13 and parameter 7. Alice
+selects random number 9 and Bob selects the number 3. Compute the
+secret key exchanged, showing both Alice's and Bob's computations
+
+[10 marks]
+
+d) Why would the parameter 5 have been a poor choice?
+[5 marks]
+
+Discuss briefly any ten (10) of the following topics
+a) Bump in the Wire (BITW)
+
+[2.5 marks]
+b) CARL
+
+[2.5 marks]
+c) Registration Authority
+
+[2.5 marks]
+d) First Virtual Bank
+
+[2.5 marks]
+e) Basic Encoding Rules (BER)
+
+[2.5 marks]
+f) Message Authentication Code (MAC)
+
+[2.5 marks]
+a) Authentication Header (AH)
+
+[2.5 marks]
+h) Branding Trust
+
+[2.5 marks]
+i) Spoofers
+
+[2.5 marks]
+j) P Boxes
+
+[2.5 marks]
+k) Fermat's Theorem
+
+[2.5 marks]
+1) Dynamic Filters in Firewalls
+
+[2.5 marks]

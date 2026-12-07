@@ -1,0 +1,28 @@
+4. Public Key Encryption (24 points)
+(2) (4 points)
+List out all the eight elements in a set G such that (G, * mod 15) forms a group.
+
+(b) (6 points)
+Let the RSA public modulus n = pg = 47*71 = 3337. Let the RSA public
+exponent e = 79. Find the corresponding RSA private exponent d.
+
+(©) (4 points)
+For each of the algorithms below, name the underlying mathematical assumption
+that the algorithm’s security is relying on.
+(1) ElGamal Encryption
+
+(2) RSA Encryption
+
+@ (6 points)
+In an RSA cryptosystem, suppose we are given a public key (n, €) where e = 3
+and n = 2 (mod 3).
+
+(1) What are the values of p mod 3 and g mod 3?
+(2) Can you tell what goes wrong with this RSA system?
+
+(e) (4points)
+Consider an RSA system with p=7, g=11 and the public modulus 7 = pq. There
+are some messages M such that M” = M (mod n). They are called fixed plaintext.
+Find four of them. Note that each of the messages should be a positive nonzero
+integer smaller than n.
+

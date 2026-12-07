@@ -1,0 +1,46 @@
+Question 2 (25 marks)
+
+(a) Suppose a 64-bit hash function is used to produce a signature: Da(h(P)), where P is
+the document for which the signature X = D,(h(P)) is produced. What is the
+probability that X is a signature of a different document P’ ? How many documents an
+attacker need to go through, on the average, to find 2 documents that have the same
+signature? Comment on the adequacy of using a 64-bit hash in a digital signature
+scheme.
+
+[8 marks]
+
+(b) Propose a protocol for sending a message m from Alice to n participants Py, Ps, ..., Py,
+in encrypted form with signature using hybrid encryption (say RSA with DES). The
+protocol should be such that the effort of encryption is minimized. In your scheme,
+what is the number of times you apply symmetric encryption and what is the number
+times you apply asymmetric encryption?
+
+[9 marks]
+
+(c) If in the above scheme, a 2048-bit RSA key and a 56-bit IDEA key are used. Estimate
+the amount of effort in mips-years that is required to break the encrypted message?
+Show your calculations.
+
+(You may assume that one operation = 1 instruction, and that if brute force attack is
+used, trying one key takes 100 operations)
+[8 marks]
+
+Question 3 (25 marks)
+
+(a) When you submit your magnetic strip bankcard for purchasing in a shop using EPS,
+is it possible that your account information and PIN be stolen? Explain your answer.
+‘You may assume that all communications (between EPS reader and bank) are
+securely protected and that no one is looking over your shoulder.
+
+[5 marks]
+
+(b) Consider the following challenge-response authentication protocol based on secret
+key encryption. The server generates a random string n and sends it as a challenge to
+the client. The client encrypts the challenge and uses it as the response. The
+encryption is done with a secret key k shared by the client and the server. For each of
+the following cases, say whether the authentication protocol is secure and briefly
+explain your answer.
+
+(i) In a contactless smartcard system for public transport, the encryption function E
+used is a Feistel cipher which is resistant to known plaintext attack. That is,
+response = Ey(n).

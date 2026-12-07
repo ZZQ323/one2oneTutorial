@@ -1,0 +1,25 @@
+5. Hash Function and Message Authentication Code (9 points)
+(a) (5 points)
+Use at most two sentences to define the collision resistance security requirement
+of SHA-1. Find out the expected number of messages that a bruteforce attacker
+has to try in order to break the collision resistance of SHA-1. Represent your
+result in 2’s power.
+
+(b) (4 points)
+Draw a diagram to show how an AES-CBC based MAC works. In your diagram,
+use M = my || my || ms to represent three blocks of message, T to represent the
+MAC tag and K to represent the key. The symbol ‘||’ represents binary string
+concatenation.
+
+6. Authentication and Key Exchange (18 points)
+(a) (10 points)
+Let p be a prime and g a generator of Z,*. Describe the Diffie-Hellman Key
+Exchange protocol running between Alice and Bob. In your answer, use K to
+denote a session key. Then describe a three-move public key encryption based key
+exchange protocol with perfect forward secrecy. Use {M}py, to denote a public
+key encryption of message M under Bob’s public key.
+
+(b) (8 points)
+Suppose that Alice and Bob share a long-term symmetric key XK and they do not
+have any public key. Describe four different symmetric key based challenge-
+response protocols, each of them allows Bob to authenticate Alice.

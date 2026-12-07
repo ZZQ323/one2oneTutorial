@@ -1,0 +1,45 @@
+The message integrity code is calculated mic = h(m). k(m) indicates the encryption of
+m with key k, which is a secret key known only to A and B, and kis a publicly known
+hash function. Briefly describe a major weakness of this protocol if the number of
+possible messages is small. How can this weakness be remedied by using
+initialization vectors? Show the revised protocol.
+
+[7 marks]
+
+(b) Suppose you are presented with Bob’s X.509 digital certificate over the Internet.
+(i) How can you decide if the certificate is valid and trust worthy?
+(ii) Can you be sure that the presenter of the certificate is actually Bob? If so, explain.
+If not, what additional step you can take to make sure?
+
+[10 marks]
+
+(¢) Does S/MIME enveloped message provide for message integrity? Explain. Does
+S/MIME signed message provide for message integrity? Explain.
+
+[8 marks]
+
+Question 5 (25 marks)
+
+(a) Name and briefly describe the approach taken by the Java model to limit damage by
+downloaded code.
+
+[5 marks]
+
+(b) For each of the following payment scheme, briefly explain if the scheme provide for
+payer anonymity. That is, explain if the PSP can trace the payer’s identity.
+Credit card over SSL
+Octopus card (normal type)
+Lottery micropayment scheme
+
+[9 marks]
+(c) Suppose a user browser's current url is www.website.com and a form is presented:
+
+<FORM method="GET” action=“cgi-bin/prog.cgi">
+Please input your user id:
+
+<INPUT type="text” name=‘“userid” size=8><br>
+Card number:
+
+<INPUT type="text” name="cardnumber”><br>
+<p>Please make your choice:
+

@@ -1,0 +1,58 @@
+-3-
+You are an employer who decides to use PKI for employee access control to
+your information systems. Discuss:
+
+a) The operation of such a system.
+[13 marks]
+
+b) The precautions necessary when the root self signed certificate is
+installed, and updated, in the authentication servers.
+[2 marks]
+
+c) Your company has now bought a subsidiary company, which also uses
+PKI for employee access control, but this subsidiary company has
+obtained its certificates from another CA, not recognised by your root
+certificates. You want both set of employees to access all the
+authentication servers in both companies — with minimal cost and
+disruption. How could you achieve this?
+
+[7 marks]
+
+d) Both sets of the employee had critical extension fields specifying the
+policies for certificate usage. Discuss the problems that could arise from
+these fields and the means that could be employed to overcome them.
+
+[3 marks]
+
+a) Describe the DES Cipher Block Chaining Mode.
+[4 marks]
+
+b) Two users employing the DES Cipher Block Chaining Mode agree that
+the sender will transmit a 64-bit Initialisation Vector, in plaintext, before
+the encrypted data. An attacker intercepts this block and changes the
+first bit of the IV. The sender then transmits the ciphertext, which is
+decrypted by the receiver, using the corrupted IV. What will be the
+effect on the decrypted message at the receiver's end?
+
+[3 marks]
+
+c) Describe briefly the operations AddRoundKey, ByeSub, ShiftRow and
+Mix Column in the Rijndael Cipher.
+
+[10 Marks]
+d) Given the transform
+|bo | [10001111] Jeo] [1]
+|bt | [11000111] Jet] [1]
+
+|b2| [11100011] [e2| JO]
+[b3 | =[11110001 | |e3| + ]0]
+
+[ba | [11111000] |c4] |O]
+[bs | [01111100] Jes] |1]
+[bs | [00111110] Jos] |1]
+
+[b7 | [00011111] J|e7] [oO]
+
+Find the first bit only (b0) of Rijndael Bytesub operation for the input
+byte {0 1}. Show all your calculations.
+[8 marks]

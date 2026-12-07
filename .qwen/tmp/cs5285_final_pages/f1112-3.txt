@@ -1,0 +1,34 @@
+3. Public Key Encryption (15 points)
+(@ (5 points)
+In an RSA cryptosystem, suppose that we are given a public key (n, €) where e =
+3 and n = 2 (mod 3). Find out the values of p mod 3 and g mod 3. Determine the
+value of the private key d.
+
+(b) (10 points)
+Let p=2357 and g=2. Suppose ElGamal encryption is used for encrypting a
+message M and the ciphertext C = (4, B) = (1430, 697). Find M given that the
+private key x = 1751.
+
+4. Authentication and Key Exchange (15 points)
+(@ (5 points)
+Tllustrate a signature-based challenge-and-response protocol for one-way
+authentication. Assume that the challenger knows the public key of the responder
+and the responder has a private key for signature generation.
+
+(b) (10 points)
+Let p be a prime and g be the generator of the cyclic group Z,*. Describe the
+Diffie-Hellman key exchange and show how the man-in-the-middle attack works.
+
+5. SSL, IPSec and Wireless Security (25 points)
+@ (8 points)
+
+Consider the GSM security protocol below. Modify this protocol so that it
+achieves mutual authentication.
+Protocol Steps:
+1.M ~~ BS: IMSI
+2. BS — AuC: IMSI
+3. BS + AuC: RAND, XRES, Kc
+4.M + BS: RAND
+5.M — BS: SRES
+Notations: M: mobile; BS: base station; AuC: authentication centre
+In your protocol description, specify the bit length of each new parameter introduced.

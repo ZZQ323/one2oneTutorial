@@ -1,0 +1,116 @@
+Symmetric Encryption (23 mark): Fo cnrypin the <b pats lock 1,
+Ey © make) Crore a3329
+Node 6 = ro bv +) You ar kod lest crypto we ow snes pve cad. Ther
+de 2G, = E(K.Co © F), wher Co = IV. nt nog my 5. pen ck er wn bn ABS or DES Tha Fore = 33228
+Node C PL& BRS CLA TY ©. ete Co= IV. coy tment eng ch 15, har he rt sm
+ky ands ak of ds Whi oft os md Bnd sou? fore 777m 891 (mod 8m dv
+Expl yo sa. 5. BA (Rut 1 Rub,
+Ld in (Optionally: = 1d = 1 iso satisfies = 1 (mod 8 but is insecure) :
+For all modes wit dow th equations foe decrypting block Py and Fy
+
+Make secret so only B can respond:
+
+Lmtd
+
+1. A= B (Raber,
+
+cps visi: ona.) ith ned ABE,
+FE — bi i All non-trivial RSA key pais or 8 Ld
+Ney P= Ga Duk, ie) No decnptor oy cannot change pr block (en) © (3,3).(5,9. (7,71) (sod (1,1) i on mcd the vin pie)
+LE 18,9,6:9.0.7) ) . Be Ey
+Bode) | [PS E— Avie spas ond kon
+M2 Piz GOD)
+Be Cobe.0) Mote 3 ness EKO.) ey varies» cont un he K. Jr Attacker 0 can impersonate 1:
+Sires fy rs Assure 1 i hash with output length 100 bits and MAC is Message Auten tn
+: Made ny reste -» canbe imams 2s g ication Code with output Jog 128 and ey se 64. What f he aversge effort 1.45 M(B): Ry
+be (mee of hash or MAC computations) an attacker neds do the following? Give } Boain
+2 Public Key Cryptography and Message lntegrty (22 marie): our answer in 2 format an rif cian yon answer, 2. M(B) chooses Ru, sends (4 + 1: Fix. to 4.
+0) marks)
+Whit mode is best fa bit con occurs i the tsnemitod cipher, Bic 0) man) 2. Adecrypts, checks Ra +L returns Ri
+explain the error propagation or each mode. ity sn eg mh wih BSA (= 43 170), id ste 1) Fi any message x and message y 0 that Hy) =h(x)(2) fi i
+se thd ll sth me sure, pln vy hs et RS, eee 58S never involved, but 4 thinks she talked to 5.
+Mote 1:C. = P.0 EK.IV-+) Se seas ode ms xd es > Protocol gives only "A authenticated to 8", not mutual authentication.
+Pe ase r _— so tt MAC(R)SACUY. (0) Protocol gives only “A authenticated to 8", not mutual autheniicat
+-biterrorinC.- same bi fpped in 7 10 efect on ther bis o locks. RSA signing computes = mod 0
+poston 1 tren Load Hash output = 100 bits > 2° val ee poe 1, eds the ue ey of A. ow oh hk
+id 3 ash output = 100 bits > 2°“ values. x the protocol in 3.1, B nels the pubic key of A. How wo ith
+Mode 2:C, = E(K.C., 0F), C= IV. Hu 2" fd 7, i oi on veld public ky fox 57
+Decryption: = DIK.C)&C, So signing 99 or 22 gives the same signature value. Collision search = birthday bound = 2'%/* = 2% hash evaluations.
+
+= random -» whole | cormupted. More generally, any message m = 99 + k 77 (for integer H ai 8 must check that the pub key rally belongs tA and is sv
+
+eb ertor in C1» DUK
+&,
+
+or P= DUK.C.0) C. th ad nC ips on tn ov. MAC tag = 128 bits 21 values. em aes
+Blocks after i + 1 correct. ” will produce the same signature, because RSA works modo Collision MAC» IAC(y) = birthday bound = 2!*? = 2*/ MAC evaluations.
+Propagation tn Call ts rangi. Tit wrong in . (Key size 64 bis elvan fo colon cost sso by the 28-bit tag) Sen
+Vode 3.C, = PO BUCS C141), Gy = 1, nto on Cc
+Decryption: ®EKSC, ,,IV+i), (b) (9 marks) (8) (4 marks) «identity field = A"
+ton: 75 cn . newer the following questions related to the EiGamal algorithm. EiGumal with i) Show how yon would se asymmetric cryptographic between only two parties (no ceteae not expired nt reve.
+t-bit error in Ci» same bit fippedin 7 (eystream uses correct Ci). frvagkindypursdaspuem trusted 3nd party) to do key transport. (2)
+
+J p—
+Block + 1 uses BLK ® C11 1-1; bad C.-» wrong keystream » al bits of Fr wrong Foxe phi 13
+
+Late blocks unaffected
+Propagation 1 bitin C » 1 bi erorin + i its wrong in
+
+0) Sho how you would we symmetric cryptographic between ody two parties (no
+
+[ERE —r Lh
+
+"protocol that wil tablish a pew shad secret key between Al and
+Bb with the help of n third part. You con only se asymmetric cryptographic
+mechan and iestampe. AL the ee of the protocol the folloving conditions
+
+§1g=3,p=19, y= 14 and C = (2,14) whats M? Show csleulation. (5)
+
+© mas) 0) Key transport (A-> 8, no TTP, using public-key encryption) es
+Suppose 3 hoe an eceypd fle contin 100 cipher Bick (C1 — Go) i) Name and rio explain th thetic prole tha ess the sci of
+“Te le hoc iy the Cites sd have son of te teint les So EIGumal What woul an tacos gin cold solve his probe? (3) « Alice generates random sessionkey K. + Mutual aebenication of Alc and ob: taal theron of TTP 0 Alcs
+sono when on cry tho le. You wih to doce boc 51 (Cr). How . 2d vats ahentiction of TTP to ob
+nny crt drip. bok pe operons do you 1 the Bl wa spol « Atco sands © = Er, (K) 1 gop «Alcs ut hav key cont,
+
+with Mae 7, an how many if 8 as encrypted th Mode 57 Find rom y= g* mod * No explicit key suthentication cid.
+14 (mod 19). Check small exponents = 31 = 14 (mod 19), 50 + Bob computes X= Peri, 0, ‘Your answer should be in the form of a protocol disgran between the parties, and
+We have cert bck C+ > Asymmetric crypto used only to transport a symmetric key chosen by Alce sou must. lay stato your wemptions, oxpin l actions perormed by bh par
+
+te and dein al your variables sd notation.
+
+Mods: Km A mod p= 2” mod 19.23
+oo BUY 51) encryption.
+
+x! 13 (mod 19) 61068 3.13 = 39 = 1) ) Key agreement (A  B, no TTP, using Diffie-Hellman) Fr —
+BES 004 11451) et Co str ana nm cao: Public parametars: prime 7, genarator .
+Sas encypion MBE mod 19-14-13 med 19 = 182 mod 19.= 11 Parties: Nica (A), Bob (8), rusted third party 7).
+1. Ace chooses secret 7, sends 4 = mod po Bab.
+(ska) ol Key pais: (PK, SK.) for X € (4.7). Everyone knows PK T knows PI. Pa,
+Sou have the same fle setup an nL. Yo now wish to diy bck 51 you pre : noser Sonret panda 7 =P Tod Praalice
+vil decrypted nd write back no to le How any acy doy block SSGurY relies an th Discrete Logarithm Problem (DLP): 2 Su Hi soit BSF andp io Ai: + O41_{PKK) = publec-key encryption of Ar vith PX
+cipher operations do you ned fe le was encrspid with Mode 1, and bow macy given 8B. = &° Od P, it hard o find
+it was encrypted with Mode 57 3. Alice computes K = B' mad p. + [M)_{SKX) = digital signature on M with 5K’.
+computes K = A" mod + TT Ti To = timestamps.
+ou svaady decrypted Hock 81, tan tacka cou che OLS hy co rer th rate oy © 4. Bob compute p -
+Then for any ciphertext (“2 they compute K = 4" mod p and
+) regu a + Cert A= [A,PK_A, exp]_{SK_T} (Xs certfcate signed by T).
++ Mode get th plaintext M = 8°! mod p. Since I” = (6 = = 37)" = 4° (mod), both obtain the same shared key.
+New ciphertext Co = Pa © BLK, IV+ 51) K=gmodp,
+Other ciphertext blocks unchanged So breaking DLP = recover all messages = ElGamal confidentialy is broken, Which is oinly established (neither party chose it lone). En
+1 enerypion TT ALG
+Ts Fp AT ATS ;
++ Mode For SA. if 1 = 15, lin al th psible public/private bey pis (ed). Show cae ore hentia - fests ph hs bosons to sure tule:
+New Cs = Pa © BUK® Cay IV+-51) (1 ancryption). ation. Consider the mutual sthenticaion protocd below. Re nonce gnerstod bY 5: yyy 0,1 TST)
+LAER Jama ——
+2 Ae BE (Ra +1 Ral ama
++ Decrypt 52-100 once to get their plaintexts: 49 decryptions. 3nd compute 7) 5 As mim 2 Achosss eh seston key timestamp.
+(Rd a CRT RB h, 10 (PB), 0,06, 10. 56.0, tp
+
+vce nb 148) hans Ps
+
+Re-encrypt 61-100 with new chaining: 50 encryption. 2. Val public exponents ¢ must satisfy 1 <  < #(r) ang ges) = 1 Discus the secur ofthis proscen, You discon mast contder if the erty ta 1.1K (9A) hss a ek ht Tr rr
+> 99 block-cipher operations in total S00 € 13.5.7) (and 1 you allow the ivi case cht of fh poco ot ad pln AY a why nt. I Shs a ok ek ts 710. 9 3 win “Src
+en the protocol (without. ding a ina ey rptogaptic mechani
+3. Find d such that ‘that Alice and Bob is not already able to perform, i.e. they can only do public key btn
+
+21 (mod pl = (mod 8), Jotun home povboptonins A vrtit  7sfm t,check Ti thse 8rd 8s

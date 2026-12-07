@@ -1,0 +1,36 @@
+Remark: Give concise reasons and show key steps in each problem. Keep your answers and
+reasons brief and right-to-the-point.
+
+1. Symmetric Key Cryptography (15 points)
+(a) (5 points)
+Draw a diagram to illustrate the Feistel transformation. In your diagram, use Lo
+and Ry to denote the left block and right block of the input, respectively, and L;
+and R, to denote the left block and right block of the output, respectively. Use XK;
+to denote the round key and fto denote the round function.
+
+(b) (5 points)
+By launching brute-force attack against DESX, estimate in seconds the average
+time required for finding the key (Ki, K;, K3). Suppose that the attacker has a
+frame of 5760 chips, each chip can try 10'> DESX keys per second independently.
+
+(¢) (5 points)
+If we know that an attacker is able to try 10% keys of an encryption algorithm per
+second, determine the minimum key length in order to make sure that on average
+the attacker has to spend more than 100 years before finding the key.
+
+2. Symmetric Key Cryptography (10 points)
+(a) (5 points)
+Name four block cipher algorithms. Give one advantage of using block cipher
+over stream cipher.
+
+(b) (5 points)
+If AES is used, for each of the applications below, identify the most suitable
+operation mode and use at most two sentences to explain why the other two
+operation modes are not desirable. Operation modes to choose from are ECB,
+CBC and CTR.
+
+1. Building a Message Authentication Code (MAC);
+2. Encrypting a hard-disk in which data have to be updated arbitrarily;
+
+3. Encrypting an 80-bit session key and transmitting it over a low bandwidth
+communication channel, for example satellite communications.

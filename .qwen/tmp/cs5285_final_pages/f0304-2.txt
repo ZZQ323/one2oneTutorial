@@ -1,0 +1,47 @@
+Question 1 (25 marks)
+
+(a) Consider the following firewall configuration:
+
+Exterior firewall
+
+T
+
+200.205.95.*
+
+Bastion host
+
+Interior firewall J
+N rd
+
+/
+
+— <<
+Internal network 200205.101%
+a sm
+
+The network ID of the perimter network and the protected internal networks are
+200.205.95.* and 200.205.101.*, respectively. And the bastion host has IP address
+200.205.95.12.
+
+(i) Suppose a web server is set up for incoming access. Where should it be placed?
+(ii) If we want to filter traffic as follows:
+- Incoming web access (to the web server in (i)) with SSL is allowed
+- Outgoing access to external web service from the internal network is
+allowed.
+- TCP connections initiated from the internal network to perimeter
+network are allowed
+- All other traffic are denied.
+‘Write filters with respect to ports r and s to effect the above.
+
+(iii)If a dial-in remote access server machine (RAS) is to be added, where should it
+be placed? Briefly explain.
+
+(iv) Suppose access to the dial-up RAS above are mostly through long-distance calls
+and the charges are high, briefly describe a more cost effective configuration.
+You may replace the RAS server machine in your suggestion.
+
+[21 marks]
+
+(b) Do you think traffic restriction control based on packet filtering can solve all
+malicious intrusions to an organization’s network? Explain your answer.
+[4 marks]

@@ -1,0 +1,48 @@
+2. Public Key Cryptography (20 points):
+
+(a) (10 points)
+Given a public key Y = 11, a prime p = 13 and a generator g = 2 for a multiplicative
+group Zy = {1,2,...,p—1}. Suppose a ciphertext is (4, B) where A = 5, B = 5, and
+is computed using ElGamal Encryption, that is, A = g" mod p, B = MY" mod p for
+some random number 7 € Zp; where Z,; = {0,1,...,p—2}. Find message M.
+
+(b) (5 points)
+Let H(z) = g° mod p. Use at most 5 sentences to explain why H is not collision resis-
+tant. If H(z) = 3° mod 23, find two distinct inputs z and y such that H(z) = H(y)
+and the values of = and y must be greater than 100.
+
+(c) (5 points)
+Find the expected number of messages that a bruteforce attacker has to try for
+breaking the collision resistance of the hash function H below. Represent your result
+in 2’s power.
+H(z) = SHA(MDS5(z) || MD5(z) || MD5(z)).
+
+3. SSL, IKE, IPSec (20 points):
+
+(a) (5 points)
+
+Consider the SSL protocol below (with KX = h(S, Ra, Rp)).
+1. A B:Ry
+2. A« B:Certg, Rp
+3. A— B:{S}p, E(K, h(msgs||K))
+4. A+ B:h(msgs||K)
+5. A + B: Data encrypted under K
+
+If we remove message 1, set K = h(S, Rp) and change message 3 to
+
+3. A— B:{S||h(msgs)}p
+
+Use at most 5 sentences to explain whether this revised protocol is more susceptible
+to denial of service attacks or not.
+
+(b) (10 points)
+Consider the following key exchange protocol which is similar to IKE Phase 1 Ag-
+gressive Mode. p is a large prime number and g is a generator of zy.
+1. A— B:g%modp, {“Alice”}pos, {Ra}Bob
+2. A B:g¢"modp, {“Bob"}atices {RB} tice Proofs
+3. A— B: proof,
+
+where
+
+proofs = h(g®® mod p, g* mod p, g” mod p, “Alice”)
+proof = h(g® mod p, g® mod p, g° mod p, “Bob”)

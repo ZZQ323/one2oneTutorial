@@ -1,0 +1,38 @@
+Remark: Give concise reasons and show key steps in each problem. Keep your answers and
+reasons brief and right-to-the-point.
+
+1. Network Security and Wireless Security (11 points)
+(a) (6 points)
+The following tunneling configuration is invalid.
+
+Wrong:
+
+5 ss Tunnel 2=———uy
+
+tor =F EE ~ | |
+=i.
+
+sew SGW SGwW
+
+Show the changes of IPSec encapsulations of a packet when it travels from the
+leftmost SGW to the third SGW from the left. Assume that the packet is initiated
+from a machine connecting to the leftmost SGW. The IP addresses of the 4 SGWs
+are (1.1.1.1, 22.2.1), (3.3.3.1, 4.4.4.1), (55.5.1, 6.6.6.1), and (7.7.7.1, 8.8.8.1),
+respectively, from left to right. Assume that the packet sender’s IP address is
+1.1.1.23 and the destination’s IP address is 8.8.8.72.
+
+(b) (5 points)
+
+Suppose in a particular implementation of 802.11 WEP, the three-byte
+initialization vector (IV) increases by 1 each time after encrypting one packet.
+Hence for every 2° packets, the IV value will wrap around. Suppose the first
+packet and the 2”*+1-th packet are encrypted under the same key sequence (and
+the same IV value). Let C’ and C”’ be the corresponding ciphertexts and M’ and
+M’’ be the corresponding messages. Given
+
+C’=11001011
+
+C’’=01100101
+
+M’=10101010
+Compute M”.

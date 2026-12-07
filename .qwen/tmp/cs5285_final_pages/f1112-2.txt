@@ -1,0 +1,44 @@
+Remark: Give concise reasons and show key steps in each problem. Keep your answers and
+reasons brief and right-to-the-point.
+
+1. Symmetric Key Cryptography (15 points)
+(@ (5 points)
+Given ciphertext “YMJ TYMJW XNLJ TK XNQJSHJ”, try to decrypt it using
+Shift Cipher. Which key should try first? What is the plaintext?
+
+(b) (10 points)
+In a cipher called Vigenere cipher, the key is a stream of random numbers
+between 0 and 25. For example, if the key is 3 19 5 ..., then the first letter of
+plaintext is encrypted with a (cyclic) shift of 3 letters, the second with a shift of
+19 letters, the third with a shift of 5 letters, and so on. Encrypt the following
+plaintext
+
+sendmoremoney
+
+withthekey stream 9 0 1 7 23 15 21 14 11 11 2 8 9
+
+2. Operation Modes and Message Authentication (20 points)
+(2) (6 points)
+Let E(K, M) be the AES encryption of message M under key K. Suppose that the
+operation mode is CBC. Let H be a hash function. Alice wants to send some
+secret information to Bob through the Internet. To ensure data confidentiality and
+message authentication, Alice is to choose one of the two approaches below.
+
+Approach 1: Send E(K, M || H(M)) to Bob
+Approach 2: Send E(K, M) || H(E(K, M)) to Bob
+where the symbol ‘||’ represents binary string concatenation. After doing some
+security analysis, Alice finds that one approach is flawed.
+(1) Identify the flawed one
+(2) Describe an attack against the flawed approach
+
+® (10 points)
+Suppose you have a file encrypted using AES in CBC mode. Draw a decryption
+block diagram (show the decryption of three ciphertext blocks in the diagram).
+There are 100 blocks of ciphertext created. Suppose you want to decrypt the 50th
+ciphertext block. How many blocks of ciphertext do you actually need to decrypt?
+‘Which blocks of ciphertext are they?
+
+(c) (4 points)
+Suppose you have a file encrypted using AES in CBC mode. Suppose you want to
+modify the 50th ciphertext block. How many blocks of ciphertext do you need to
+re-encrypt? Which blocks are they?

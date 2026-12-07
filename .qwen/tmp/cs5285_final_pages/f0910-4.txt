@@ -1,0 +1,37 @@
+5. Public Key Infrastructure and Trust Models (8 points)
+(a) (3 points)
+For each of the scenarios below, determine which PKI (Public Key Infrastructure)
+trust model is the most suitable one and use at most two sentences to explain each
+of your answers. The three types of trust models are Monopoly, Anarchy and
+Oligarchy.
+
+1. A web browser for accessing secure web servers on the Internet.
+
+2. A small group of computer scientists who want to exchange free but secure
+emails with one another within the group only.
+
+3. A highly secure system used only internally within a university.
+
+(b) (2 points)
+In PGP, suppose that a public key is considered legitimate only if X=3 “trusted”
+signatures or ¥=5 “usually trusted” signatures are collected. Determine if Bob’s
+public key should be considered legitimate if 2 “trusted” signatures and 2 “usually
+trusted” signatures have been collected for it.
+
+(c) (3 points)
+If a digital certificate needs to be revoked, describe the two steps that the
+corresponding CA (Certification Authority) has to do.
+
+6. Mutual Authentication and Key Establishment (8 points)
+(a) (4 points)
+Let p be a prime and g a generator in the Diffie-Hellman key exchange. Draw a
+diagram to illustrate how the Diffie-Hellman works and specify how the session
+key is computed. Let the session key be K. Then draw another protocol diagram to
+illustrate how an attacker Trudy can compromise the protocol and specify the
+name of the attack.
+
+(b) (4 points)
+Suppose that Alice and Bob share a long-term symmetric key K and they do not
+have any public key. Describe four different types of symmetric key based
+challenge-response protocols, each of them allows Bob to authenticate Alice. You
+are not allowed to use timestamp.

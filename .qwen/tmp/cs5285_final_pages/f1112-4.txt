@@ -1,0 +1,37 @@
+(b) (7 points)
+Below is the simplified SSL protocol. Explain why the SSL protocol cannot allow
+the server (namely, Bob) to remain anonymous against eavesdroppers. Modify the
+protocol so that Bob can remain anonymous. Hint: The IPSec main mode public
+key protocols allow the users to remain anonymous.
+
+Ra
+Certs, Ry.
+{Ske, E(K, h(msgs || K))
+
+T= h(msgs || K)
+Alice . _Dataencrypted under K _
+
+s
+
+(¢) (5 points)
+Suppose host A has an IP address 1.1.1.1 and host B has an IP address 2.2.2.2. If
+A sends an IPSec datagram to B using tunnel mode, what are the source and
+destination addresses of the inner as well as the outer IP headers?
+
+(@ (5 points)
+Name two properties of the IKE Phase 1, Signature Based (Main Mode) that are
+not supported by the IKE Phase 1, Signature Based (Aggressive Mode) and name
+one property that IKE Phase 1, Public Key Encryption Based (Aggressive Mode)
+supports but IKE Phase 1, Signature Based (Main Mode) does not.
+
+6. Computer and Network Security (10 points)
+(a) (5 points)
+What is the common purpose of TCP ACK Scan and Firewalk? Explain how the
+stateful packet filter defends against TCP ACK Scan attack.
+
+(®) (5 points)
+If the number of hops between an attacker's machine and a stateful packet filter is
+3. What value of TTL should the attacker set for launching Firewalk? Explain
+why Firewalk does not work against Application Gateway.
+
+-End -

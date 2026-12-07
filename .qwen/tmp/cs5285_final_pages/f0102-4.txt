@@ -1,0 +1,40 @@
+-4-
+Discuss any five (5) of the following topics.
+
+a) ISAKMP and Oakley Key Exchange
+
+[5 marks]
+b) Electronic cash
+
+[5 marks]
+c) Dual Signatures
+
+[6 marks]
+d) IPSec Tunnel Mode
+
+[5 marks]
+e) Identrus
+
+[5 marks]
+f) X.509 Digital Certificate
+
+[5 Marks]
+9) RSA
+
+[5 Marks]
+
+Your employer is concerned about the security of company data on the
+organization’s network, and in particular on the proposal to link that network
+with two of its suppliers networks over WANs. Most of the data transmitted on
+the internal and external networks is routine but some of it is highly confidential
+and often has financial implications.
+
+He is also concerned that hackers will attempt to access the internal networks
+when they are connected to the WAN.
+
+Write a report for your manager outlining some of the approaches he could
+
+take to minimize these security problems.
+[25 marks]
+
+-END-

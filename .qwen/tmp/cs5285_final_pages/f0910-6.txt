@@ -1,0 +1,39 @@
+8. Firewall, Network Security and Computer Security (9 points)
+(a) (3 points)
+
+Construct an Access Control List (ACL) such that the packet filtering firewall
+only allows company employees to access secure web servers on the Internet and
+insecure web servers as well as SSH (secure shell) hosts within the company
+network but nothing else. Assume that the port numbers of SSL and HTTP are
+443 and 80, respectively, and that of SSH is 22. Your ACL should only contain at
+most four rows.
+
+(b) (1 point)
+If the number of hops between the adversary's machine and a stateful packet filter
+is 5. What value of TTL should the adversary set for launching Firewalk?
+
+(c) (2 points)
+Give one difference between worm and bacteria; give one difference between
+virus and worm.
+
+(d) (3 points)
+For each user in a system, the system’s password file stores a pair of (y, s) for the
+user where y is computed as follows and s is a salt. Determine which of the
+following methods of computing y are secure against (precomputed) dictionary
+attack. Assume that s is 40 bits long and randomly chosen.
+
+1. y= H(password, s) where H is SHA-1
+
+2. y= H(s) ® password
+
+3. y= H(s) ® H(password)
+
+4. y= E(s, password) where E is AES and the first input is the key
+
+5. y= E(password, s)
+
+6. y= E(s, H(password))
+
+7. y= MAC(s, password) where MAC is HMAC and the first input is the key
+8. y= MAC(password, s)
+

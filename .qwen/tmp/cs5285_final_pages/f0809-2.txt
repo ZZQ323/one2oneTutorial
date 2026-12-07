@@ -1,0 +1,37 @@
+Remark: Give concise reasons and show key steps in each problem. Keep your answers and
+reasons brief and right-to-the-point.
+
+1. Symmetric Key Cryptography (24 points)
+(a) (2 points)
+What is the size of the key space of shift cipher? Assume that the alphabet
+contains all alphanumeric letters, that is, fiom ‘a’ to ‘z’ and ‘0’ to ‘9’,
+
+(b) (4 points)
+Name three security requirements for stream ciphers.
+
+(c) (4 points)
+Give one advantage and two disadvantages of stream ciphers when compared
+with block ciphers.
+
+{d) (2 points)
+Given one advantage of CTR operation mode over CBC operation mode?
+
+(e) (2 points)
+Describe two problems of using ECB mode. Use at most four sentences to
+describe the problems. Points will be deducted if more than that are used.
+
+(f) (4 points)
+Draw two diagrams, one to describe decryption in CBC operation mode and the
+other to describe decryption in CTR operation mode. In each diagram, illustrate
+how the first two blocks of ciphertexts are decrypted.
+
+(@ (4 points)
+Besides MAC (Message Authentication Code), what is the other type of
+algorithms which can be used for message authentication? On these two methods
+for message authentication, what is the advantage of using MAC? Name two
+concrete algorithms for MAC.
+
+(h) (2 points)
+Among K (a secret key), M (a plaintext) and C (a ciphertext) of a block cipher,
+indicate what the adversary has already known before launching an attack called
+"known plaintext attack".

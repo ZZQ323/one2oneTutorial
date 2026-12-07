@@ -1,0 +1,47 @@
+4. SSL and iPSec (18 points)
+(a) (4 points)
+When SSL is used for secure web browsing, what are the three security features
+that SSL is providing?
+
+(b) (4 points)
+Name two properties of the IKE Phase 1, Signature Based (Main Mode) that are
+not supported by the IKE Phase |, Signature Based (Aggressive Mode).
+
+(¢) (2 points)
+Among the various versions of IKE Phase | (Main Mode), determine which
+version supports plausible deniability.
+
+(d) (4 points)
+Identify what mode(s) of IPSec can be used for each of the following connections.
+(1) Host-to-host
+(2) Host-to-gateway
+(3) Gateway-to-gateway
+
+(e) (4 points)
+Give two differences between AH and ESP. The differences should apply for both
+transport mode and tunnel mode.
+
+5. Computer and Network Security (14 points)
+(a) (4 points)
+Suppose a 10-character password is chosen where the first five characters have to
+be chosen fiom letters ‘A’ to ‘Z’ while the remaining five characters have to be
+chosen from digits ‘0’ to ‘9’. Determine the size of this password space.
+
+(b) (2 points)
+Suppose (s, y) is stored in a password file where s is a sait and y = h(password, s)
+is a hash of a password and the salt. If 4 is changed to MAC where MAC(M, K) is
+a message authentication code of message M under key XK. Determine if the
+system will remain secure or not. If not, use at most two sentences to explain why.
+
+{¢) {4 points)
+Construct an Access Control List (ACL) such that the packet filter only allows
+company employees to access secure/insecure web servers on the Internet and
+SSH (secure shell) hosts within the company network. The port numbers of SSI.
+and HTTP are 443 and 80, respectively and that of SSH is 22.
+
+(d) (2 points)
+If the number of hops between the adversary's machine and a stateful packet filter
+is 1. What value of TTL should the adversary set for launching Firewalk.
+
+{e) (2 points)
+Give one difference between worm and bacteria.

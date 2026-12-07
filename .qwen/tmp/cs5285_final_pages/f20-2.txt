@@ -1,0 +1,73 @@
+[S—— Aen 05,02 61
+
+FN — om mr
+I ——— EE
+
+@) (8 marks)
+1) You wis 0 send a data packet between host A and hast B. Wht [PSec mode
+ad protocol would ou choos f you ood to authenticate dhe packet (ching the
+IP header) but ae no concen with coubdentilit? Explain ow a bs packet
+Ee oud te id 1 ek 05
+
+goes ctr oh 91 5 ms ny ash campsati  se
+
+©) (3 mare)
+ou ae responsible for making su a bak provides sure online website for their
+customers. Your customers kn geting fold by phishing attacks and attackers ar
+
+ches
+Li sing thee credentials to Io a and transla money to 1 witackar’ account.
+How could you change your pasword log in proce 1 be resistant to phisbing?
+1) You wish to snd a data packet between hos A and bast. What IPSec mode 2
+and protocol would you chooe if you wich fo authenticate th packet (xching the Why docs your iden prevent phishing
+IP header) and provide dat coment? Explain how bic paket with ed
+FP Header Data wold be adi se eat rom A to D ming you choices. (5) samaormeie
+
+fromm 0 (2 marke)
+nia stones fy rompers Lok a he segment of pee belo a explain what kindof malware ely
+
+to contin sh soe
+A Sean Local network;
+For sach host found dos
+
+SRN — Open connection
+et es A A Sead copy of nalvare:}
+
+® gua) fries B— stomp ——
+Vou ar opening up nw online business selling peal. You would he to male en: te cro at ey tar rpg
+sure that clients can vriy that they are actually visiting your website, and you
+
+world le ke 10 prevent attackers from sing what the client. purchasing and (6) (3 marks)
+peyment details, What prominent secariy protocol world yo us? What secur (Currently hei i a noed for a system ening that people under qaeaine for
+Services doe this protocol provide to achiev the Secuey ou want Yo Sytem to COVED 10 sein sk thei home. Aum thre i syste tht mes each ir
+Te with is ban, whic bs prinod QI. coe on i. The se mst sea this QR
+
+code with mobil very ho and the mobile then uploads the nse’ 1D aad current
+location (rom the mobil) tothe central system. A person makes copy oftheir QR
+code, leaves ther phone a: hme i gts someone 0 ake photo of QR code copy
+PE — every hour. Considering what you ave Jared about wer authentication what
+a Secnriy se dos this attack pase? How wend one fx this?
+
+©) (4 marks) FE —
+i) What is a DoS attack and which security services it is linked to. (2) SA MAG te ce
+i) Explain briely the difference between DDOS and DoS attacks. (2) [ori cress sate ree. mnt oe ik mt 05m
+
+(a) (3 marks)
+Give our own example of t-facor authentication and explain what factors are
+wd.
+
+Example: Online banking login using password + SMS one-time code.
+« Factor 1: password > “something you know"
+
+« Factor 2: phone/SMS OTP > “something you have”
+
+0) (5 marks)
+Iti good practice not 10 sto yon ser's personal iforination, inching passwords,
+in plinext. Wo throore store the hash of the password instead. Assume that the
+ers pussword sa 8 characters (ach character can be 0-3, 2, A-2).
+
+3) 1Fwe have password le ith cach entry (pes) and ss bi number how
+many dictions entries wank an itacker ne 0 cover al possible passwords? (2)
+10 we have pasewcrd fle with secre sl - suey i uly (pws) and iso
+it amber how many dictionary entries would an atcacka ned to cone al posi.
+ble ponds? How ch computation flor would we ned 1 verily goatune (5).

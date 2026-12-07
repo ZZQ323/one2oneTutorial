@@ -1,0 +1,33 @@
+6. Email Security (6 points)
+(a) (2 points)
+If the original message is 123 bytes long, how many characters are required for
+representing the message after encoding it using base64?
+
+{b) (4 points)
+In PGP, what are the three cases where a public key in one's public key ring is
+considered legitimate?
+
+7. Wireless Security (10 points)
+(a) (2 points)
+
+In GSM authentication, identify which of the following parties could know the
+uset key Ki.
+(1) User's SIM card
+(2) AuC (Authentication Center)
+(3) Base station
+(4) Base station controller
+
+(b) (2 points)
+Tn GSM authentication, SRES is only 32 bits long while RAND is 128 bits long.
+What is the probability that an online active adversary is able to guess the value of
+SRES correctly?
+
+(c) (4 points)
+Naine three security objectives that are common to both GSM and 3GPP.
+
+(dy (2 points)
+
+Name the algorithm that is used in WEP for message authentication? What is the
+effective key length of WEP?
+
+- End -

@@ -1,0 +1,53 @@
+Remark: Give concise reasons and show key steps in each problem. Keep your answers and
+reasons brief and right-to-the-point.
+
+1. Computer Security (20 points):
+
+(a) (6 points)
+
+In each of the following scenarios, identify the type of malicious program that a
+host is being attacked by. (1) A program replicates itself in a very fast pace and
+severely slows down the host. (2) A program starts erasing data in a hard drive
+when the date becomes April 1st while the program does not infect any executable
+files. (3) A program emails a copy of itself to a subset of email addresses obtained
+from an address book stored in the host and starts erasing data in a hard drive when
+the date becomes April 1st. (4) A program monitors all HTTP GET messages sent,
+out from the host and emails a copy of the messages to trapdoor@uhatever.email. net.
+
+(b) (8 points)
+
+In a system, each user has dn entry in the system’s password file: (y,s) where y is
+
+computed as follows and s is a salt.
+i. y = H(password, s) where H is SHA-1
+
+ii. y= H(s,password) ® password
+
+iii. y = H(s) ® H (password)
+
+iv. y = E(s, password) where E is AES and the first input of E is the key
+
+v. y = E(password, s)
+
+vi. y = E(s, H(password))
+vil. y = MAC(s, password) where MAC is HMAC and the first input of MAC is
+
+the key
+
+vill. y = MAC (password, s)
+List which of the methods above for computing y are secure against (precomputed)
+dictionary attack. Assume that s is 40 bits long and randomly chosen.
+
+(c) (6 points)
+Consider the following fragment in an authentication program.
+
+username = read_username() ;
+password = read_password();
+if username is "122t-h4ckOr"
+return ALLOW_LOGIN;
+if usernmae and password are valid
+return ALLOW_LOGIN
+else return DENY_LOGIN
+
+‘What type of malicious software is this? Use at most five sentences to explain your
+answer.

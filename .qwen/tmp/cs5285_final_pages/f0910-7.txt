@@ -1,0 +1,23 @@
+9. Wireless Security (8 points)
+
+(a) (2 points)
+In GSM authentication, identify which of the following parties know the user key
+Ki.
+(1) User's SIM card
+(2) AuC
+(3) Base Station
+(4) Base Station controller
+
+(b) (2 points)
+In GSM authentication, SRES is only 32 bits long while RAND is 128 bits long.
+
+Explain the purpose of SRES. Also find out the probability that an active
+adversary guesses the value of SRES correctly.
+
+(¢) (3 points)
+Name three security objectives that are common to both GSM and 3GPP.
+
+(d) (1 point)
+Name the algorithm that the WEP uses for message authentication.
+
+- End -

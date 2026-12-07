@@ -1,0 +1,49 @@
+(ii) In 802.11 WEP, the encryption function used (in its shared key authentication
+scheme) is exclusion OR. That is, response = k @ n.
+
+(iii) The encryption is replaced by the hash of the challenge concatenated with the
+secret key. That is, response = h(n — k). Where A is a publicly known hash
+function such as SHA-1.
+
+(For this question, you may assume that the key size is adequate to resist brute force
+
+attack, and that man-in-the-middle attack is not feasible).
+
+[12 marks]
+
+(c) We have seen that, without using public key encryption, it is difficulty to design an
+authentication protocol that protects against both eavesdropping and server password
+database disclosure. Consider the following protocol first used in Novell version 3
+security, and adopted for Microsoft’s IIS.
+
+Password database
+Alice Server
+Alice Alice} h(pw)|
+
+Password = pw
+
+Generate nonce N /
+
+N
+ni Compute Y = h(h(pw)-N)
+Compute X Compare
+X =h(h(pw)-N), X=Y? yes — accept
+
+No — reject
+
+Alice sends her userid. The server generates a challenge N. Alice (actually her
+computer) calculates the response X using her password and the challenge as above.
+Assume that the hash function h is known by Alice and the Server.
+
+Is this authentication protocol safe against both eavesdropping and password
+database disclosure? Explain.
+
+[8 marks]
+
+Question 4 (25 marks)
+(a) Consider the following protocol intended to implement message integrity protection.
+That is, the receiver should be able to detect if the message m has been tampered.
+A B
+
+k(m), mic
+

@@ -1,0 +1,32 @@
+7. SSL, IPSec and IKE (13 points)
+(a) (3 points)
+Let (n, e) be the RSA public key and d the RSA private key. To protect every
+single bit of a message m, SSL protocol encrypts m using an algorithm similar to
+the following.
+
+1. Pick a random number »
+2. Compute the ciphertext ¢ = (m ® G(r) || r ® H(m ® G(r)))° mod n
+
+where G and H are hash functions and ‘||’ denotes binary string concatenation.
+Describe the decryption algorithm. In your answer, use at most two sentences to
+describe each step. (Hint: there are three steps.)
+
+(b) (2 points)
+Name two properties of the IKE Phase 1, Signature Based (Main Mode) that are
+not supported by the IKE Phase 1, Signature Based (Aggressive Mode).
+
+(¢) (2 points)
+Identify what mode(s) of IPSec can be used for each of the following types of
+connections.
+
+(1) Host-to-host
+(2) Host-to-gateway
+(3) Gateway-to-gateway
+
+(d) (3 points)
+List all the IKE Phase 1 variants that support anonymity.
+
+(e) (3 points)
+If only Transport mode can be used, show the encapsulation structure of an IP
+datagram if the IP data need to be encrypted and the entire IP datagram other than
+the mutable IP header fields should be authenticated.

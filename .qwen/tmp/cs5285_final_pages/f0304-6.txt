@@ -1,0 +1,23 @@
+(i) Briefly describe 2 security weaknesses that you can observe. Modify the above to
+remove or reduce the security weaknesses.
+
+(ii)Suppose after submission of the above form (unmodified version), the response
+page contains an automatic reference to another site www.dddc.com:
+
+<html>
+
+<head><title>website.com response</title></head>
+<body>
+
+<h2>Thank you for your business</h2>
+
+<p>
+
+<IMG SRC=“hhttp://www.dddc.com/poster.gif”>
+
+</body></html>
+
+is there any security risk with the above response page? Briefly explain your answer.
+[11 marks]
+
+skh END *4*

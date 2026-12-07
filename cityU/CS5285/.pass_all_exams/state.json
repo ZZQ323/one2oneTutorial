@@ -1,7 +1,7 @@
 {
   "course": "CS5285",
-  "exam_date": "2026-10-23",
-  "exam_type": "midterm",
+  "exam_date": "TBD",
+  "exam_type": "final",
   "mode": "compact",
   "materials": [
     "MT2025_题目.md",
@@ -11,7 +11,21 @@
     "1. Introductory Concepts of Security (Tutorial 1 + Reading)/Exercise 1.pdf",
     "2. Symmetric Encryption (Tutorial 2+3)/ex02.pdf",
     "2. Symmetric Encryption (Tutorial 2+3)/ex03.pdf",
-    "5. Integrity (Tutorial 5)/ex05.pdf"
+    "5. Integrity (Tutorial 5)/ex05.pdf",
+    "final/CS5285-0102B.pdf",
+    "final/CS5285-0304B.pdf",
+    "final/CS5285-0708A.pdf",
+    "final/CS5285-0809A.pdf",
+    "final/CS5285-0910A.pdf",
+    "final/CS5285-1011A.pdf",
+    "final/CS5285-1112A.pdf",
+    "final/CS5285-1314A.pdf",
+    "final/CS5285_Exam_SemA_2020__1_.pdf.pdf",
+    "final/5285final20.pdf",
+    "lesson_notes/6. Authentication (Tutorial 6)/Lecture 6- Authentication - Notes.pdf",
+    "lesson_notes/7. Key Management (Tutorial 7+8)/Lecture 7 - Key management - Notes.pdf",
+    "lesson_notes/8. Computer Security (Tutorial 9)/Lecture 8 - CompSec - Notes.pdf",
+    "lesson_notes/9. Network Security (Tutorial 10+11)/Lecture 9 - Network - Notes.pdf"
   ],
   "points": {
     "P01": {"status": "done", "mastery": 0.95, "note": "CBC/CTR加密解密、错误传播、块丢失 - 计算题完成"},
@@ -66,7 +80,14 @@
       "content": "ex01场景分析题：Q1填表、Q2a Availability、Q3在线报纸场景、Q4a软件完整性、Q4b不可否认性、Q5使用标准",
       "points_covered": ["P15"],
       "notes": "所有例题已添加到简答题PPT速查表"
+    },
+    {
+      "date": "2026-12-08",
+      "stage": "map",
+      "content": "期末备考启动：OCR/提取final历届真题9份(0102B/0304B/0708A/0809A/0910A/1011A/1112A/1314A/2020A)与L6-L9课件全文；考点清单更新：P1-P41(mid-term范围)全标done，新增P42-P83共42个期末考点(L6认证协议/L7密钥管理与PKI/L8计算机安全/L9网络与无线安全)；产出《期末高频考点统计.md》与《期末Cheatsheet.md》初稿",
+      "points_covered": [],
+      "notes": "高频主题(出现卷数/9)：认证协议设计与分析8、块模式操作8、Hash复杂度8、RSA计算8、IPSec族8、SSL 7、MAC组合方案7、密码/字典攻击6、ElGamal+DLP 6、DH+MITM 5、IKE 5、GSM/3GPP 5、防火墙5、PKI证书5、malware 4、WEP 4、DoS 2(1314/2020新增)、phishing 1(2020新增)。旧卷(0102/0304)的e-commerce专题(SET/e-cash/Identrus/Octopus/BER/Java沙箱)不在现课件，降为最低优先。ECC仅0708考过且现课件未见→P83待确认。ps2(GPG)对应L7 PGP实操，用户自学中。2020卷为开卷(可带自己的笔记)，2007-2014为闭卷，本届期末规则待确认"
     }
   ],
-  "next_action": "复习薄弱点：1)完美保密vs计算安全 2)认证协议分析 3)拼写检查"
+  "next_action": "期末复习：1)high优先期末考点P42-P83先教后练(顺序建议：认证协议→块操作计数→IPSec/IKE→防火墙→malware/密码) 2)用户自学ps2(GPG)对应P55 3)穿插速测旧点P4-P41防忘(换新数字出题) 4)cheatsheet按本届考试规则(开/闭卷)定稿后转docx"
 }

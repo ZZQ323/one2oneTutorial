@@ -1,0 +1,32 @@
+2. Computer Security (10 points)
+(a) (5 points)
+Assume that passwords are selected from eight-character combinations of 62
+alphabetic characters. Assume that an adversary is able to attempt passwords at a
+speed of one million passwords per second. Assuming no feedback is given to the
+adversary until each attempt has been completed, what is the expected time to
+discover the correct password? Give your answer in number of days.
+
+(b) (5 points)
+For a similar question to part (a) above, suppose that feedback is given to the
+adversary flagging an error as each incorrect character is entered, what is the
+expected time to discover the correct password? Give you answer in number of
+microseconds.
+
+3 Symmetric Key Cryptography (11 points)
+(a) (5 points)
+Given a pair of plaintext P and ciphertext C encrypted under a DES key, in the
+worst case, how long does an attacker have to try for finding a key XK such that C
+= DES(K, P) which represents the DES encryption of P under key K? Assume
+that the attacker can perform 10" encryptions per second. Give your answer to the
+nearest hours.
+
+(b) (6 points)
+If AES is used, for each of the applications below, identify the most suitable
+operation mode and explain why the other two operation modes are not desirable.
+Operation modes to choose from are ECB, CBC and CTR.
+
+(1) Building a Message Authentication Code (MAC);
+(2) Encrypting a hard-disk where individual data blocks are updated arbitrarily;
+
+(3) Encrypting an 80-bit session key and transmitting it over a low bandwidth
+communication channel.

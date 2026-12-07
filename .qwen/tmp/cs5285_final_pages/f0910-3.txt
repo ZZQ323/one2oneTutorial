@@ -1,0 +1,33 @@
+3. Public Key Encryption (19 points)
+(a) (5 points)
+Let p=13 and g=2. Find the discrete logarithms a and b such that 11 = g° mod p
+and 7 =g" mod p.
+
+(b) (10 points)
+Let the RSA public modulus # = pg = 77. Find the smallest possible RSA public
+exponent e. Now if e = 13, find the corresponding RSA private exponent d.
+
+(¢) (4 points)
+For each of the algorithms below, name the underlying mathematical assumption
+that the algorithm’s security is relying on.
+
+1. ElGamal Encryption
+2. RSA Encryption
+3. Diffie-Hellman Key Exchange
+
+4. Digital Signature and Hash Function (10 points)
+(a) (2 points)
+Find out the expected number of messages that a bruteforce attacker has to try in
+order to break the strong collision resistance of MD5. Represent your result in 2s
+power.
+
+(b) (3 points)
+Draw a diagram to show how an AES-CBC based MAC works. In your diagram,
+use (my, my, m3) to represent the three blocks of a message, I" to represent the
+MAC tag and X to represent the key.
+
+(c) (5 points)
+Let H(x) = g* mod p. Use at most 4 statements to show that H does not satisfy
+weak collision resistant nor strong collision resistant. If H(x) = 3* mod 7, find two
+distinct inputs x and y such that H(x) = H(y) and the values of x and y must be
+greater than 20.
