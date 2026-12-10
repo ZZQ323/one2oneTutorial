@@ -87,7 +87,17 @@
       "content": "期末备考启动：OCR/提取final历届真题9份(0102B/0304B/0708A/0809A/0910A/1011A/1112A/1314A/2020A)与L6-L9课件全文；考点清单更新：P1-P41(mid-term范围)全标done，新增P42-P83共42个期末考点(L6认证协议/L7密钥管理与PKI/L8计算机安全/L9网络与无线安全)；产出《期末高频考点统计.md》与《期末Cheatsheet.md》初稿",
       "points_covered": [],
       "notes": "高频主题(出现卷数/9)：认证协议设计与分析8、块模式操作8、Hash复杂度8、RSA计算8、IPSec族8、SSL 7、MAC组合方案7、密码/字典攻击6、ElGamal+DLP 6、DH+MITM 5、IKE 5、GSM/3GPP 5、防火墙5、PKI证书5、malware 4、WEP 4、DoS 2(1314/2020新增)、phishing 1(2020新增)。旧卷(0102/0304)的e-commerce专题(SET/e-cash/Identrus/Octopus/BER/Java沙箱)不在现课件，降为最低优先。ECC仅0708考过且现课件未见→P83待确认。ps2(GPG)对应L7 PGP实操，用户自学中。2020卷为开卷(可带自己的笔记)，2007-2014为闭卷，本届期末规则待确认"
+    },
+    {
+      "date": "2026-12-10",
+      "stage": "teach",
+      "content": "PS2七题走查(密码文件八法/TLS1.3/数字证书/IKE分析与简化IKE攻击/IPSec ESP tunnel/hashcat/PGP邮件)+确认本届开卷(2026-12-16,一页正反A4 cheatsheet)+发布剩余考点六批次计划；同日口令「修吧，顺便记，开始批次1」：修正PS2_Solutions.md两处错误并落盘错题本§7",
+      "points_covered": ["P42", "P47", "P49", "P52", "P55", "P56", "P57", "P65", "P67", "P68", "P69"],
+      "errors": [
+        "PS2解答Q1-iii误判安全：E_s(H(pwd))应判不安全——s公开可当AES解密key，D_s(y)=H(pwd)得无盐哈希，通用预计算字典表{H(p)}跨用户复用；口诀：s当可逆E的key或被XOR掉→不安全；MAC(s,pwd)安全而E(s,pwd)不安全(E可逆MAC不可逆)。对应1314Q1(b)-vi",
+        "PS2解答Q4b简化IKE攻击不达题(B提前用key/平行会话骗签名均拼不出)：标准攻击=C截获A的g^a→以自身合法身份C向B发起会话骗取[g^a]_B签名→持签名冒充B回应A原会话→A与C共享密钥却以为在跟Bob；根因=签名只绑DH值不绑双方身份(多用户hint)；修复=签名纳入双方身份+两个DH值；协议块也误抄为[g^a,g^b]_B(原题单值[g^a]_B)"
+      ]
     }
   ],
-  "next_action": "期末复习(2026-12-16开卷，可带一页正反A4 cheatsheet)：PS2已于2026-12-10走查(发现PS2_Solutions.md两处问题：Q1-iii E_s(H(pwd))应判不安全(同1314Q1b-vi)；Q4b标准攻击=C以自身身份用A的g^a向B骗[g^a]_B签名再冒充B)。剩余考点按批次出英文题驱动：①L6认证P42-47(8/9) ②块模式P76-79(8/9) ③L9 SSL/IKE/IPSec P65-69+P74-75 ④L8计算机安全P56-64(含八法纠错) ⑤L7密钥管理P48-55 ⑥无线P70-73+计算扫尾P80-82+旧点换数复测(P38优先)。cheatsheet定稿后转docx待口令"
+  "next_action": "批次1(L6认证协议P42-P47)7题已于2026-12-10发出(对称C-R四法/2020Q3b协议修复/反射攻击/freshness三来源/公钥C-R/五问框架应用/三攻击triage)，等用户英文作答后判分讲解；后续：批次2块模式P76-79→批次3 L9 SSL/IKE/IPSec P65-69+P74-75→批次4 L8计算机安全P56-64→批次5 L7密钥管理P48-55→批次6无线P70-73+计算扫尾P80-82+旧点换数复测(P38优先)→12-14出模拟卷→12-15模拟卷实战+cheatsheet定稿转docx→12-16开卷考试"
 }

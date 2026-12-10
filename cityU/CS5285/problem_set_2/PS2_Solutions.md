@@ -26,22 +26,25 @@
 - For each user, the attacker just computes H(s) (which is fast) and XORs with the precomputed H(password) table
 - The salt provides no protection against precomputation
 
-**iii) y = E_s(H(password))**  
-✅ **Secured by salt**  
-- AES encryption uses the salt `s` as the key
-- Different salts produce completely different ciphertexts
-- An attacker cannot precompute without knowing the salt
-- Each user's unique salt requires separate computation
+**iii) y = E_s(H(password))**
+❌ **NOT secured by salt** *(corrected 2026-12-10; the submitted PDF marked this as secured — this is method vi of 1314 Final Q1(b), which is NOT secured)*
+- The salt `s` is **public**: it is stored next to y in the password file ("The salt s is not secret", Lecture 8)
+- So the attacker simply **decrypts**: `H(password) = D_s(y)`
+- The recovered `H(password)` is **independent of the salt**, so one **universal precomputed table** {H(p)} over all candidate passwords p suffices — computed once, reusable for every user in every system
+- Same flaw as (ii): once the salt is peeled off, only an unsalted H(password) remains
+- The original reasoning ("cannot precompute without knowing the salt") fails because the salt is not secret — encryption under a *public* key provides no protection
 
-**iv) y = MAC_password(s)**  
-✅ **Secured by salt**  
+**iv) y = MAC_password(s)**
+✅ **Secured by salt**
 - The password is the MAC key, and the salt `s` is the message
 - An attacker cannot precompute MAC values without knowing the salt (message)
 - Each user has a different salt, so precomputed tables are useless
 - The attacker must compute MAC_k(s) for each candidate password k and each user's specific salt s
 
 ### Answer:
-**Methods i), iii), and iv) are secured by salt. Method ii) is NOT secured.**
+**Methods i) and iv) are secured by salt. Methods ii) and iii) are NOT secured.** *(corrected 2026-12-10)*
+
+**Rule of thumb:** if the salt can be peeled off for free — used as the key of a *reversible* primitive (E), or cancelled out by XOR — the attacker recovers a salt-independent value (pwd or H(pwd)) and one universal precomputed dictionary suffices → NOT secured. If the password is buried inside a one-way computation (input to H, key to E, key or message to MAC), every salt forces recomputation → secured. Note: MAC(s, pwd) IS secured while E(s, pwd) is NOT — E is reversible, MAC is not.
 
 ---
 
@@ -222,45 +225,30 @@ Where:
 **Simplified Protocol:**
 ```
 1. A→B: "Alice", "Bob", g^a mod p
-2. A←B: "Bob", "Alice", g^b mod p, [g^a mod p, g^b mod p]_B
+2. A←B: "Bob", "Alice", g^b mod p, [g^a mod p]_B
 3. A→B: "Alice", "Bob", [g^b mod p, g^a mod p]_A
 ```
+*(protocol block corrected 2026-12-10 to match the question sheet — B's signature covers only g^a)*
 
-**Attack: Man-in-the-Middle / Impersonation**
+**Attack: cheating B's signature in a multi-user system** *(rewritten 2026-12-10; the previously submitted narrative did not demonstrate the required attack)*
 
-**Vulnerability:** Message 1 is **not authenticated** (no signature, no encryption). An attacker C can substitute their own DH value.
+**Vulnerability:** B's signature in message 2 is bound only to the DH value (`[g^a]_B`), **not to the identities of the session**. In a multi-user IPSec system, B signs the initiator's DH value for *any* legitimate user. C is a legitimate user of the same system.
 
 **Attack Scenario:**
 
-1. **C→B**: `"Alice", "Bob", g^c mod p`  
-   (C pretends to be Alice, sends C's own DH value `g^c`)
+1. **A→B:** `"Alice", "Bob", g^a mod p` — intercepted by C (B need never receive it)
+2. **C→B:** `"C", "Bob", g^a mod p` — C opens a second session **under its own legitimate identity**, offering **A's DH value `g^a`** as its own (nothing checks at this point that the initiator knows the discrete log of the value it sends)
+3. **B→C:** `"Bob", "C", g^b' mod p, [g^a mod p]_B` — B dutifully signs `g^a`; **C now holds a valid B-signature on g^a** (B's second session is then simply abandoned — `g^b'` plays no further role)
+4. **C→A:** `"Bob", "Alice", g^c mod p, [g^a mod p]_B` — C impersonates **Bob** and answers A's original session; A verifies B's signature on the very value she sent → check passes ✓
+5. A believes the session key `K = (g^c)^a = g^(ac) mod p` is shared with **Bob**, but it is actually shared with **C** (who knows `c`). A's message 3 `[g^c, g^a]_A` is delivered to C, handing C a valid A-signature it may reuse elsewhere.
 
-2. **B→C**: `"Bob", "Alice", g^b mod p, [g^c mod p, g^b mod p]_B`  
-   (B responds, thinks he's talking to Alice)
-
-3. **Session key for B**: `g^cb mod p`  
-   (B computes this and believes it's shared with Alice)
-
-4. **C computes**: `g^cb mod p`  
-   (C knows `c` and received `g^b`, so C can compute the session key)
-
-5. **For message 3**, C needs A's signature `[g^b, g^c]_A`. C cannot forge this, but:
-   - **Option 1**: If B accepts the key after message 2 (before receiving message 3), C has already established a shared key with B
-   - **Option 2**: C can initiate a parallel session with A to obtain A's signature:
-     - C→A: `"C", "Alice", g^c mod p` (C initiates with A)
-     - A→C: `"Alice", "C", g^a' mod p, [g^c mod p, g^a' mod p]_A`
-     - C gets A's signature on data involving `g^c`, which can be adapted
-
-**Result:**
-- C has established a session key `g^cb` with B
-- B believes he's communicating with Alice
-- C can now decrypt/encrypt messages between B and the real Alice (if C relays) or impersonate Alice to B
+**Result:** C establishes a session key with A while pretending to be Bob — exactly the break required: *"the attacker establishes a key with one of the participants while pretending to be the other participant."*
 
 **Root Cause:**
-Message 1 lacks authentication. B has no way to verify that `g^a` actually came from Alice until message 3, but B may start using the key before then.
+The signature is bound only to the DH value, not to the two identities of the session. In a multi-user system, a B-signature on `g^a` is not evidence that "Bob is talking to Alice".
 
 **Fix:**
-Sign message 1: `A→B: "Alice", "Bob", g^a mod p, [g^a mod p]_A`
+Bind the identities and both DH values into every signature, e.g. message 2 becomes `[g^a, g^b, "Alice", "Bob"]_B` and message 3 becomes `[g^b, g^a, "Bob", "Alice"]_A` — the format the real IKE aggressive mode uses. (The previously suggested fix "sign message 1" targeted the wrong message: the problem is the *content* of B's signature in message 2, not the absence of a signature in message 1.)
 
 ---
 
