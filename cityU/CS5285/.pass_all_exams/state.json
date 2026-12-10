@@ -1,7 +1,7 @@
 {
   "course": "CS5285",
-  "exam_date": "TBD",
-  "exam_type": "final",
+  "exam_date": "2026-12-16",
+  "exam_type": "final（开卷，可带一页正反A4 cheatsheet，格式同mid-term的5285cheatsheet.docx）",
   "mode": "compact",
   "materials": [
     "MT2025_题目.md",
@@ -89,5 +89,5 @@
       "notes": "高频主题(出现卷数/9)：认证协议设计与分析8、块模式操作8、Hash复杂度8、RSA计算8、IPSec族8、SSL 7、MAC组合方案7、密码/字典攻击6、ElGamal+DLP 6、DH+MITM 5、IKE 5、GSM/3GPP 5、防火墙5、PKI证书5、malware 4、WEP 4、DoS 2(1314/2020新增)、phishing 1(2020新增)。旧卷(0102/0304)的e-commerce专题(SET/e-cash/Identrus/Octopus/BER/Java沙箱)不在现课件，降为最低优先。ECC仅0708考过且现课件未见→P83待确认。ps2(GPG)对应L7 PGP实操，用户自学中。2020卷为开卷(可带自己的笔记)，2007-2014为闭卷，本届期末规则待确认"
     }
   ],
-  "next_action": "期末复习：1)high优先期末考点P42-P83先教后练(顺序建议：认证协议→块操作计数→IPSec/IKE→防火墙→malware/密码) 2)用户自学ps2(GPG)对应P55 3)穿插速测旧点P4-P41防忘(换新数字出题) 4)cheatsheet按本届考试规则(开/闭卷)定稿后转docx"
+  "next_action": "期末复习(2026-12-16开卷，可带一页正反A4 cheatsheet)：PS2已于2026-12-10走查(发现PS2_Solutions.md两处问题：Q1-iii E_s(H(pwd))应判不安全(同1314Q1b-vi)；Q4b标准攻击=C以自身身份用A的g^a向B骗[g^a]_B签名再冒充B)。剩余考点按批次出英文题驱动：①L6认证P42-47(8/9) ②块模式P76-79(8/9) ③L9 SSL/IKE/IPSec P65-69+P74-75 ④L8计算机安全P56-64(含八法纠错) ⑤L7密钥管理P48-55 ⑥无线P70-73+计算扫尾P80-82+旧点换数复测(P38优先)。cheatsheet定稿后转docx待口令"
 }
